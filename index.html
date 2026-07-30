@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenPasture Dairy Farm — Fresh Milk, Straight From Our Fields</title>
+<meta name="description" content="GreenPasture Dairy Farm — farm-fresh milk, curd, paneer, ghee and butter, delivered daily from our pastures to your doorstep.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --milk:#fffdf6;
+    --cream:#fbf9f0;
+    --pale-green:#e7f1e0;
+    --green-fresh:#6fae54;
+    --green-primary:#2f6b3f;
+    --green-deep:#173d27;
+    --text-dark:#152018;
+    --text-muted:#5c6b5f;
+    --line:#d9e6d2;
+    --shadow: 0 10px 30px rgba(23,61,39,0.08);
+    --radius:18px;
+    --font-display:'Fraunces', serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    color:var(--text-dark);
+    background:var(--milk);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  .container{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--green-primary);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:2px;
+    background:var(--green-fresh);
+    display:inline-block;
+  }
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    color:var(--green-deep);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  section{padding:110px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head p{color:var(--text-muted);font-size:17px;margin-top:14px;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 28px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:15px;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn-primary{
+    background:var(--green-primary);
+    color:var(--white);
+    box-shadow:0 8px 20px rgba(47,107,63,0.28);
+  }
+  .btn-primary:hover{background:var(--green-deep); transform:translateY(-2px);}
+  .btn-ghost{
+    border:1.5px solid var(--green-primary);
+    color:var(--green-primary);
+  }
+  .btn-ghost:hover{background:var(--pale-green); transform:translateY(-2px);}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,253,246,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 0;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--font-display);
+    font-size:21px;font-weight:700;color:var(--green-deep);
+  }
+  .logo span{color:var(--green-fresh);}
+  .nav-links{display:flex;gap:34px;align-items:center;}
+  .nav-links a{
+    font-size:14.5px;font-weight:600;color:var(--text-dark);
+    position:relative;padding:4px 0;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+    background:var(--green-fresh);transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:22px;}
+  .nav-phone{font-family:var(--font-mono);font-size:14px;color:var(--green-primary);font-weight:500;}
+  .burger{display:none;flex-direction:column;gap:5px;}
+  .burger span{width:24px;height:2px;background:var(--green-deep);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:70px 0 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 0.95fr;
+    gap:50px;align-items:center;
+    padding-bottom:60px;
+  }
+  .hero h1{
+    font-size:clamp(38px,5vw,60px);
+    line-height:1.05;
+    margin-bottom:22px;
+  }
+  .hero h1 em{color:var(--green-fresh);font-style:normal;}
+  .hero p.lede{
+    font-size:18px;color:var(--text-muted);max-width:460px;margin-bottom:34px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px;}
+  .hero-badges{display:flex;gap:28px;flex-wrap:wrap;}
+  .hero-badge{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--text-muted);font-weight:500;}
+  .hero-badge svg{width:18px;height:18px;flex-shrink:0;}
+
+  .hero-art{position:relative;}
+  .hero-art svg{width:100%;height:auto;}
+
+  .milk-divider{display:block;width:100%;height:70px;margin-top:-2px;}
+
+  /* ---------- STATS ---------- */
+  .stats{
+    background:var(--green-deep);
+    padding:56px 0;
+  }
+  .stats-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:20px;text-align:center;
+  }
+  .stat h3{
+    font-family:var(--font-mono);
+    color:var(--white);
+    font-size:clamp(28px,3.4vw,42px);
+    font-weight:500;
+    margin-bottom:6px;
+  }
+  .stat span{color:#bcd8ba;font-size:13.5px;letter-spacing:0.03em;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--milk);}
+  .about-grid{
+    display:grid;grid-template-columns:0.9fr 1.1fr;
+    gap:70px;align-items:center;
+  }
+  .about-visual{position:relative;}
+  .about-visual svg{width:100%;border-radius:var(--radius);}
+  .about-copy p{color:var(--text-muted);margin-bottom:18px;font-size:16px;}
+  .checklist{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .checklist li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:500;color:var(--text-dark);}
+  .checklist svg{width:20px;height:20px;flex-shrink:0;color:var(--green-fresh);}
+
+  /* ---------- PRODUCTS ---------- */
+  .products{background:var(--pale-green);}
+  .product-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+  }
+  .product-card{
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:30px 26px;
+    box-shadow:var(--shadow);
+    transition:transform .3s ease, box-shadow .3s ease;
+    border:1px solid var(--line);
+  }
+  .product-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(23,61,39,0.14);}
+  .product-icon{
+    width:56px;height:56px;border-radius:14px;
+    background:var(--pale-green);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;
+  }
+  .product-icon svg{width:28px;height:28px;color:var(--green-primary);}
+  .product-card h3{font-size:20px;margin-bottom:8px;}
+  .product-card p{color:var(--text-muted);font-size:14.5px;margin-bottom:16px;}
+  .product-price{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:16px;border-top:1px dashed var(--line);
+    font-family:var(--font-mono);
+  }
+  .product-price .price{font-weight:600;color:var(--green-deep);font-size:15px;}
+  .product-price .unit{color:var(--text-muted);font-size:12.5px;}
+
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--milk);}
+  .process-list{position:relative;}
+  .process-list::before{
+    content:"";position:absolute;left:29px;top:12px;bottom:12px;width:2px;
+    background:var(--line);
+  }
+  .process-item{
+    display:grid;grid-template-columns:60px 1fr;gap:26px;
+    padding-bottom:48px;position:relative;
+  }
+  .process-item:last-child{padding-bottom:0;}
+  .process-num{
+    width:60px;height:60px;border-radius:50%;
+    background:var(--green-primary);color:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:18px;font-weight:500;
+    position:relative;z-index:1;
+    box-shadow:0 6px 16px rgba(47,107,63,0.3);
+  }
+  .process-text h3{font-size:20px;margin-bottom:8px;}
+  .process-text p{color:var(--text-muted);font-size:15px;max-width:560px;}
+
+  /* ---------- WHY CHOOSE ---------- */
+  .why{background:var(--green-deep);color:var(--white);}
+  .why .section-head p{color:#bcd8ba;}
+  .why .eyebrow{color:var(--green-fresh);}
+  .why .eyebrow::before{background:var(--green-fresh);}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .why-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:var(--radius);
+    padding:28px 22px;
+  }
+  .why-card svg{width:30px;height:30px;color:var(--green-fresh);margin-bottom:16px;}
+  .why-card h4{color:var(--white);font-size:17px;margin-bottom:8px;}
+  .why-card p{color:#b7d2b4;font-size:14px;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{background:var(--cream);}
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .test-card{
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:30px;
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+  }
+  .stars{color:var(--green-fresh);font-size:15px;margin-bottom:14px;letter-spacing:2px;}
+  .test-card p{font-size:15px;color:var(--text-dark);margin-bottom:20px;}
+  .test-person{display:flex;align-items:center;gap:12px;}
+  .avatar{
+    width:42px;height:42px;border-radius:50%;
+    background:var(--pale-green);color:var(--green-primary);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-family:var(--font-display);
+  }
+  .test-person h5{font-size:14.5px;color:var(--green-deep);}
+  .test-person span{font-size:12.5px;color:var(--text-muted);}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{background:var(--milk);}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:150px;
+    gap:16px;
+  }
+  .gallery-grid > div{
+    border-radius:14px;overflow:hidden;position:relative;
+  }
+  .gallery-grid > div:nth-child(1){grid-column:span 2;grid-row:span 2;}
+  .gallery-grid > div:nth-child(4){grid-column:span 2;}
+  .gallery-grid svg{width:100%;height:100%;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--pale-green);}
+  .contact-grid{
+    display:grid;grid-template-columns:0.85fr 1.15fr;gap:50px;
+  }
+  .contact-info{display:flex;flex-direction:column;gap:26px;}
+  .info-item{display:flex;gap:16px;align-items:flex-start;}
+  .info-icon{
+    width:44px;height:44px;border-radius:12px;background:var(--white);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    box-shadow:var(--shadow);
+  }
+  .info-icon svg{width:20px;height:20px;color:var(--green-primary);}
+  .info-item h4{font-size:15.5px;color:var(--green-deep);margin-bottom:4px;}
+  .info-item p{font-size:14.5px;color:var(--text-muted);}
+  .hours-table{font-family:var(--font-mono);font-size:13.5px;margin-top:6px;}
+  .hours-table div{display:flex;justify-content:space-between;padding:3px 0;color:var(--text-muted);width:220px;}
+
+  .contact-form{
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:38px;
+    box-shadow:var(--shadow);
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .form-group{display:flex;flex-direction:column;gap:7px;}
+  .form-group.full{grid-column:1/-1;}
+  label{font-size:13px;font-weight:600;color:var(--green-deep);}
+  input,textarea,select{
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    font-family:inherit;
+    font-size:14.5px;
+    background:var(--milk);
+    color:var(--text-dark);
+    transition:border-color .2s ease;
+  }
+  input:focus,textarea:focus,select:focus{
+    outline:none;border-color:var(--green-fresh);
+  }
+  textarea{resize:vertical;min-height:100px;}
+  .form-error{font-size:12.5px;color:#b3413a;min-height:16px;}
+  .form-msg{
+    margin-top:14px;padding:12px 16px;border-radius:10px;font-size:14px;
+    display:none;
+  }
+  .form-msg.show{display:block;}
+  .form-msg.success{background:var(--pale-green);color:var(--green-deep);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--green-deep);color:#cfe3cc;padding:64px 0 26px;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;
+    padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .footer-logo{font-family:var(--font-display);font-size:22px;color:var(--white);margin-bottom:14px;}
+  .footer-grid p{font-size:14px;color:#a9c7a5;max-width:280px;}
+  .footer-col h5{color:var(--white);font-size:14.5px;margin-bottom:16px;}
+  .footer-col ul li{margin-bottom:10px;}
+  .footer-col ul li a{font-size:14px;color:#a9c7a5;transition:color .2s ease;}
+  .footer-col ul li a:hover{color:var(--white);}
+  .footer-bottom{
+    padding-top:24px;display:flex;justify-content:space-between;
+    font-size:13px;color:#88a985;flex-wrap:wrap;gap:10px;
+  }
+
+  /* ---------- REVEAL ANIMATION ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);row-gap:28px;}
+    .product-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .test-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid > div:nth-child(1){grid-column:span 2;}
+  }
+  @media (max-width:760px){
+    .nav-links,.nav-phone{display:none;}
+    .burger{display:flex;}
+    section{padding:72px 0;}
+    .form-row{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:520px){
+    .product-grid,.why-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+
+  /* Mobile nav panel */
+  .mobile-nav{
+    display:none;position:fixed;inset:0;background:var(--green-deep);
+    z-index:200;flex-direction:column;padding:30px 24px;
+  }
+  .mobile-nav.open{display:flex;}
+  .mobile-nav-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;}
+  .mobile-nav a{color:var(--white);font-size:22px;font-family:var(--font-display);padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.1);}
+  .mobile-close{color:var(--white);font-size:28px;}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">🌿 Green<span>Pasture</span></a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#process">Our Process</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-phone">📞 +91 98765 43210</span>
+      <a href="#contact" class="btn btn-primary" style="padding:11px 22px;font-size:14px;">Order Now</a>
+      <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-top">
+    <span class="logo" style="color:white;">🌿 Green<span>Pasture</span></span>
+    <button class="mobile-close" id="closeMobileNav">✕</button>
+  </div>
+  <a href="#about">About</a>
+  <a href="#products">Products</a>
+  <a href="#process">Our Process</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="reveal in">
+      <div class="eyebrow">Farm to Doorstep, Daily</div>
+      <h1>Fresh milk, poured straight <em>from our pastures</em> to your morning table.</h1>
+      <p class="lede">GreenPasture is a family-run dairy farm delivering pure, unadulterated milk and dairy products — no preservatives, no shortcuts, just honest farming since 1998.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Order Fresh Milk</a>
+        <a href="#products" class="btn btn-ghost">View Products</a>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          100% A2 Cow Milk
+        </div>
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          No Preservatives
+        </div>
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          Delivered Before 7 AM
+        </div>
+      </div>
+    </div>
+    <div class="hero-art reveal in">
+      <svg viewBox="0 0 520 460" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#eef7ea"/>
+            <stop offset="100%" stop-color="#fdfdf9"/>
+          </linearGradient>
+        </defs>
+        <rect width="520" height="460" rx="24" fill="url(#sky)"/>
+        <circle cx="430" cy="80" r="42" fill="#fff3cf"/>
+        <path d="M0 300 Q130 250 260 295 T520 280 V460 H0 Z" fill="#bfe0ab"/>
+        <path d="M0 340 Q140 300 280 335 T520 325 V460 H0 Z" fill="#8fc775"/>
+        <path d="M0 385 Q150 360 300 385 T520 375 V460 H0 Z" fill="#4f9247"/>
+        <!-- barn -->
+        <g transform="translate(60,220)">
+          <rect x="0" y="40" width="120" height="80" fill="#d3453a"/>
+          <polygon points="0,40 60,0 120,40" fill="#a8332a"/>
+          <rect x="45" y="70" width="30" height="50" fill="#5b2a1e"/>
+          <rect x="10" y="55" width="20" height="20" fill="#f5e6c8"/>
+          <rect x="90" y="55" width="20" height="20" fill="#f5e6c8"/>
+        </g>
+        <!-- cow -->
+        <g transform="translate(280,300)">
+          <ellipse cx="40" cy="40" rx="46" ry="30" fill="#ffffff" stroke="#2b2b2b" stroke-width="3"/>
+          <circle cx="90" cy="30" r="20" fill="#ffffff" stroke="#2b2b2b" stroke-width="3"/>
+          <ellipse cx="18" cy="34" rx="10" ry="7" fill="#2b2b2b"/>
+          <ellipse cx="55" cy="50" rx="8" ry="6" fill="#2b2b2b"/>
+          <rect x="10" y="60" width="8" height="24" fill="#ffffff" stroke="#2b2b2b" stroke-width="2"/>
+          <rect x="65" y="62" width="8" height="24" fill="#ffffff" stroke="#2b2b2b" stroke-width="2"/>
+          <circle cx="97" cy="24" r="3" fill="#2b2b2b"/>
+        </g>
+        <!-- milk droplet -->
+        <g transform="translate(400,150)">
+          <path d="M20 0 C32 20 40 32 40 44 A20 20 0 1 1 0 44 C0 32 8 20 20 0Z" fill="#ffffff" stroke="#2f6b3f" stroke-width="2.5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <svg class="milk-divider" viewBox="0 0 1440 80" preserveAspectRatio="none">
+    <path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z" fill="#173d27"/>
+  </svg>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat"><h3 data-count="27">0</h3><span>Years Farming</span></div>
+    <div class="stat"><h3 data-count="1200">0</h3><span>Litres Delivered Daily</span></div>
+    <div class="stat"><h3 data-count="3400">0</h3><span>Happy Families</span></div>
+    <div class="stat"><h3 data-count="42">0</h3><span>Acres of Green Pasture</span></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="420" rx="18" fill="#e7f1e0"/>
+        <path d="M0 260 Q100 220 200 255 T400 245 V420 H0 Z" fill="#9fcf88"/>
+        <path d="M0 300 Q120 270 240 300 T400 292 V420 H0 Z" fill="#6fae54"/>
+        <g transform="translate(60,120)">
+          <circle cx="30" cy="30" r="30" fill="#fff" stroke="#2f6b3f" stroke-width="3"/>
+          <circle cx="30" cy="30" r="14" fill="#2f6b3f"/>
+        </g>
+        <g transform="translate(150,90)">
+          <rect x="0" y="30" width="70" height="90" rx="6" fill="#ffffff" stroke="#2f6b3f" stroke-width="3"/>
+          <rect x="20" y="0" width="30" height="40" rx="8" fill="#ffffff" stroke="#2f6b3f" stroke-width="3"/>
+          <rect x="10" y="60" width="50" height="8" fill="#6fae54"/>
+        </g>
+        <g transform="translate(250,140)">
+          <ellipse cx="35" cy="35" rx="40" ry="26" fill="#ffffff" stroke="#173d27" stroke-width="3"/>
+          <circle cx="75" cy="26" r="16" fill="#ffffff" stroke="#173d27" stroke-width="3"/>
+          <ellipse cx="15" cy="30" rx="8" ry="6" fill="#173d27"/>
+        </g>
+      </svg>
+    </div>
+    <div class="about-copy reveal">
+      <div class="eyebrow">Our Story</div>
+      <h2 style="font-size:clamp(28px,3.6vw,38px);margin-bottom:18px;">Three generations of honest dairy farming</h2>
+      <p>GreenPasture Dairy Farm began in 1998 with twelve cows and a simple promise: milk exactly as nature intended it. Today we milk over 200 cows across 42 acres of open pasture, but the promise hasn't changed.</p>
+      <p>Every litre is chilled within minutes of milking, tested for purity, and delivered the same morning — never stored for days, never mixed with additives.</p>
+      <ul class="checklist">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Grass-fed, open pasture cows</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Chilled within 30 minutes</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Lab-tested every batch</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Delivered fresh every morning</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">What We Offer</div>
+      <h2 style="font-size:clamp(28px,3.6vw,38px);">Farm-fresh dairy, made simple</h2>
+      <p>Every product below comes from our own herd — no third-party sourcing, no blending.</p>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card reveal">
+        <div class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2h6l1 4H8l1-4Z"/><path d="M8 6h8l1 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L8 6Z"/></svg></div>
+        <h3>Full Cream Milk</h3>
+        <p>Rich, creamy and unhomogenized — just as it comes from the cow, chilled fast to lock in freshness.</p>
+        <div class="product-price"><span class="price">₹68 / litre</span><span class="unit">Subscribe & save 10%</span></div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2h6l1 4H8l1-4Z"/><path d="M8 6h8l1 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L8 6Z"/></svg></div>
+        <h3>Toned Milk</h3>
+        <p>Lighter and lower in fat, ideal for everyday tea, coffee and cooking without compromising on taste.</p>
+        <div class="product-price"><span class="price">₹52 / litre</span><span class="unit">Subscribe & save 10%</span></div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12a4 4 0 0 0 8 0"/></svg></div>
+        <h3>Fresh Curd</h3>
+        <p>Set the traditional way in earthen pots, thick and mildly tangy, cultured from our own milk daily.</p>
+        <div class="product-price"><span class="price">₹60 / kg</span><span class="unit">Made fresh daily</span></div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10h16"/></svg></div>
+        <h3>Paneer</h3>
+        <p>Soft, hand-pressed cottage cheese made in small batches every morning — perfect for your curries.</p>
+        <div class="product-price"><span class="price">₹340 / kg</span><span class="unit">Pre-order recommended</span></div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l-1 6a5 5 0 0 1-10 0L6 3Z"/><path d="M9 21h6"/><path d="M12 15v6"/></svg></div>
+        <h3>Pure Desi Ghee</h3>
+        <p>Slow-simmered using the traditional bilona method for a deep aroma and authentic golden colour.</p>
+        <div class="product-price"><span class="price">₹780 / kg</span><span class="unit">Small-batch churned</span></div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="10" rx="2"/><path d="M7 9V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg></div>
+        <h3>White Butter</h3>
+        <p>Unsalted, hand-churned butter with a clean, creamy taste — no added colour or preservatives.</p>
+        <div class="product-price"><span class="price">₹420 / kg</span><span class="unit">Churned twice weekly</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">From Farm To Home</div>
+      <h2 style="font-size:clamp(28px,3.6vw,38px);">How your milk reaches you</h2>
+      <p>A short, controlled journey — every step timed so nothing sits around longer than it should.</p>
+    </div>
+    <div class="process-list">
+      <div class="process-item reveal">
+        <div class="process-num">01</div>
+        <div class="process-text"><h3>Morning Milking (4:30 AM)</h3><p>Cows are milked using hygienic machine milking in a clean, ventilated shed — the same time, every day.</p></div>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-num">02</div>
+        <div class="process-text"><h3>Instant Chilling & Testing</h3><p>Milk is chilled to 4°C within 30 minutes and tested for fat content, purity and adulteration on-site.</p></div>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-num">03</div>
+        <div class="process-text"><h3>Packaging</h3><p>Sealed in tamper-proof pouches or bottles with a batch code so every delivery is fully traceable.</p></div>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-num">04</div>
+        <div class="process-text"><h3>Doorstep Delivery (Before 7 AM)</h3><p>Our own delivery riders bring it to your door — no third-party couriers, no long transit times.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why GreenPasture</div>
+      <h2 style="font-size:clamp(28px,3.6vw,38px);color:white;">Built on trust, not shortcuts</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6Z"/></svg>
+        <h4>Quality Assured</h4>
+        <p>Every batch lab-tested for fat, SNF and purity before it leaves the farm.</p>
+      </div>
+      <div class="why-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0Z"/><path d="M12 7v5l3 3"/></svg>
+        <h4>Always On Time</h4>
+        <p>Delivered before 7 AM, 365 days a year — rain or shine.</p>
+      </div>
+      <div class="why-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-4.5-8-11a4.99 4.99 0 0 1 8-4 4.99 4.99 0 0 1 8 4c0 6.5-8 11-8 11Z"/></svg>
+        <h4>Animal Welfare First</h4>
+        <p>Open grazing, no hormone injections, and regular veterinary checkups.</p>
+      </div>
+      <div class="why-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v4H4z"/><path d="M4 12h10v8H4z"/><path d="M17 12h3v4h-3z"/></svg>
+        <h4>Full Traceability</h4>
+        <p>Every pack carries a batch code linking back to the milking session.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Customer Voices</div>
+      <h2 style="font-size:clamp(28px,3.6vw,38px);">What our families say</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"We switched from packaged milk two years ago and never looked back. The taste difference is obvious within the first sip."</p>
+        <div class="test-person"><div class="avatar">R</div><div><h5>Rekha Joshi</h5><span>Customer since 2023</span></div></div>
+      </div>
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Delivery has never once been late in eight months. The paneer is easily the best I've had outside a dairy farm visit."</p>
+        <div class="test-person"><div class="avatar">A</div><div><h5>Anil Kulkarni</h5><span>Customer since 2024</span></div></div>
+      </div>
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Our kids are picky about milk taste, and this is the only one they drink without complaining. Worth every rupee."</p>
+        <div class="test-person"><div class="avatar">S</div><div><h5>Sneha Patil</h5><span>Customer since 2022</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">A Look Around</div>
+      <h2 style="font-size:clamp(28px,3.6vw,38px);">Life on the farm</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="reveal"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><rect width="300" height="300" fill="#bfe0ab"/><circle cx="220" cy="60" r="30" fill="#fff3cf"/><path d="M0 200 Q80 160 160 195 T300 180 V300 H0Z" fill="#6fae54"/><path d="M0 240 Q90 210 180 235 T300 225 V300H0Z" fill="#2f6b3f"/></svg></div>
+      <div class="reveal"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><rect width="300" height="300" fill="#e7f1e0"/><ellipse cx="150" cy="180" rx="90" ry="55" fill="#fff" stroke="#173d27" stroke-width="5"/><circle cx="230" cy="150" r="38" fill="#fff" stroke="#173d27" stroke-width="5"/><ellipse cx="200" cy="145" rx="14" ry="10" fill="#173d27"/></svg></div>
+      <div class="reveal"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><rect width="300" height="300" fill="#fbf9f0"/><rect x="70" y="120" width="160" height="120" fill="#d3453a"/><polygon points="70,120 150,60 230,120" fill="#a8332a"/><rect x="130" y="170" width="40" height="70" fill="#5b2a1e"/></svg></div>
+      <div class="reveal"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><rect width="300" height="150" fill="#2f6b3f"/><path d="M0 90 Q75 60 150 90 T300 90 V150H0Z" fill="#6fae54"/><circle cx="60" cy="40" r="16" fill="#fff"/><circle cx="240" cy="30" r="10" fill="#fff"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2 style="font-size:clamp(26px,3.4vw,34px);margin-bottom:22px;">Order milk or visit the farm</h2>
+
+      <div class="info-item">
+        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><h4>Farm Address</h4><p>GreenPasture Dairy Farm, Village Road, Belagavi, Karnataka 590001</p></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg></div>
+        <div><h4>Call or WhatsApp</h4><p>+91 98765 43210 · +91 91234 56789</p></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg></div>
+        <div><h4>Email</h4><p>hello@greenpasturedairy.example</p></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div>
+          <h4>Delivery & Farm Visit Hours</h4>
+          <div class="hours-table">
+            <div><span>Delivery window</span><span>5:30 – 7:00 AM</span></div>
+            <div><span>Farm visits (Mon–Sat)</span><span>10:00 – 5:00 PM</span></div>
+            <div><span>Sunday</span><span>10:00 – 1:00 PM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3 style="font-size:22px;margin-bottom:6px;">Start your daily order</h3>
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:24px;">Fill this in and our team will call you within a few hours to confirm your subscription.</p>
+      <form id="orderForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="e.g. Priya Sharma">
+            <span class="form-error" id="err-fullName"></span>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number">
+            <span class="form-error" id="err-phone"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="product">Product Needed</label>
+            <select id="product" name="product">
+              <option value="">Select a product</option>
+              <option>Full Cream Milk</option>
+              <option>Toned Milk</option>
+              <option>Curd</option>
+              <option>Paneer</option>
+              <option>Ghee</option>
+              <option>Butter</option>
+            </select>
+            <span class="form-error" id="err-product"></span>
+          </div>
+          <div class="form-group">
+            <label for="quantity">Quantity per day</label>
+            <input type="text" id="quantity" name="quantity" placeholder="e.g. 1 litre">
+          </div>
+        </div>
+        <div class="form-group full" style="margin-bottom:16px;">
+          <label for="address">Delivery Address</label>
+          <textarea id="address" name="address" placeholder="House no, street, area, city, PIN code"></textarea>
+          <span class="form-error" id="err-address"></span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Submit Order Request</button>
+        <div class="form-msg success" id="formSuccess">✓ Thank you! Your request has been recorded. Our team will call you shortly to confirm.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">🌿 GreenPasture</div>
+        <p>Family-run dairy farm delivering pure, farm-fresh milk and dairy products daily since 1998.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="#products">Milk</a></li>
+          <li><a href="#products">Curd &amp; Paneer</a></li>
+          <li><a href="#products">Ghee &amp; Butter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="mailto:hello@greenpasturedairy.example">hello@greenpasturedairy.example</a></li>
+          <li><a href="#contact">Belagavi, Karnataka</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GreenPasture Dairy Farm. All rights reserved.</span>
+      <span>Made with care, for honest milk.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const closeMobileNav = document.getElementById('closeMobileNav');
+  burgerBtn.addEventListener('click', () => mobileNav.classList.add('open'));
+  closeMobileNav.addEventListener('click', () => mobileNav.classList.remove('open'));
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Animated stat counters
+  const stats = document.querySelectorAll('.stat h3');
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count'), 10);
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 60));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = current.toLocaleString('en-IN');
+        }, 25);
+        statObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  stats.forEach(el => statObserver.observe(el));
+
+  // Form validation
+  const form = document.getElementById('orderForm');
+  const successMsg = document.getElementById('formSuccess');
+
+  function setError(id, message) {
+    const el = document.getElementById('err-' + id);
+    if (el) el.textContent = message;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    let valid = true;
+    successMsg.classList.remove('show');
+
+    const fullName = document.getElementById('fullName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const product = document.getElementById('product').value;
+    const address = document.getElementById('address').value.trim();
+
+    setError('fullName',''); setError('phone',''); setError('product',''); setError('address','');
+
+    if (fullName.length < 2) { setError('fullName','Please enter your full name.'); valid = false; }
+    if (!/^\d{10}$/.test(phone.replace(/\s+/g,''))) { setError('phone','Enter a valid 10-digit phone number.'); valid = false; }
+    if (!product) { setError('product','Please select a product.'); valid = false; }
+    if (address.length < 8) { setError('address','Please enter a complete delivery address.'); valid = false; }
+
+    if (valid) {
+      successMsg.classList.add('show');
+      form.reset();
+      successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+</script>
+
+</body>
+</html>
